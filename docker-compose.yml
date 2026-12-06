@@ -1,0 +1,14 @@
+services:
+  validator-api:
+    build: .
+    ports:
+      - "8002:8002"
+    environment:
+      - VALIDATOR_DB_PATH=/data/ocr_validations.db
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - validator_data:/data
+    restart: unless-stopped
+
+volumes:
+  validator_data:
